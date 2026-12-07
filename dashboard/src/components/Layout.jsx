@@ -11,6 +11,7 @@ const NAV = [
   { to: "/compression", label: "Compression", icon: CompressIcon },
   { to: "/models", label: "Models", icon: CubeIcon },
   { to: "/metrics", label: "Metrics", icon: ChartIcon },
+  { to: "/builder", label: "Metric Builder", icon: ChartIcon },
   { to: "/audit", label: "Audit", icon: ListIcon },
   { to: "/scanner", label: "Data Protection", icon: ShieldIcon },
   { to: "/governor", label: "Governor", icon: GaugeIcon },

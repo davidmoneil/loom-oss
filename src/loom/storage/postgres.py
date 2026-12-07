@@ -1155,6 +1155,16 @@ class PostgresStorage:
             "by_tag": by_tag,
         }
 
+    def query_metric_builder(self, spec: dict) -> dict:
+        """Whitelisted metric-builder query (see observability/metric_builder.py)."""
+        from loom.observability.metric_builder import run_query
+
+        return run_query(
+            lambda sql, params: [tuple(r) for r in self.conn.execute(sql, params).fetchall()],
+            "%s",
+            spec,
+        )
+
     def get_audit_entries(
         self,
         limit: int = 50,
