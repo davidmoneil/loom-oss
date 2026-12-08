@@ -27,7 +27,7 @@ from loom.observability.request_tags import (
     tag_like_pattern,
 )
 
-SCHEMA_VERSION = 21
+SCHEMA_VERSION = 22
 
 
 class PostgresStorage:
@@ -403,6 +403,10 @@ class PostgresStorage:
                 "first_seen DOUBLE PRECISION NOT NULL, last_seen DOUBLE PRECISION NOT NULL)"
             )
 
+        if current < 22:
+            # Credential type per request (oauth / api_key) for the metric builder.
+            conn.execute("ALTER TABLE metrics ADD COLUMN IF NOT EXISTS auth_type TEXT")
+
         if current < SCHEMA_VERSION:
             conn.execute(
                 "INSERT INTO schema_version (version, applied_at) VALUES (%s, %s) "
@@ -547,6 +551,7 @@ class PostgresStorage:
         stop_reason: Optional[str] = None,
         tool_names: Optional[str] = None,
         tool_actions: Optional[str] = None,
+        auth_type: Optional[str] = None,
     ) -> None:
         self.conn.execute(
             """
@@ -557,8 +562,8 @@ class PostgresStorage:
                 message_count, source, tokens_saved, session_id,
                 status_code, cache_read_tokens, cache_creation_tokens, skill,
                 tier, skip_reasons, tokens_before, tokens_after, by_block_type, tags,
-                turn_index, hop_index, tool_calls_this_turn, stop_reason, tool_names, tool_actions
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                turn_index, hop_index, tool_calls_this_turn, stop_reason, tool_names, tool_actions, auth_type
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """,
             (
                 time.time(),
@@ -593,6 +598,7 @@ class PostgresStorage:
                 stop_reason,
                 tool_names,
                 tool_actions,
+                auth_type,
             ),
         )
 

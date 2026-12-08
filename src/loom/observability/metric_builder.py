@@ -36,6 +36,7 @@ DIMENSION_COLUMNS: dict[str, str] = {
     "session": "session_id",
     "source": "source",
     "task_type": "task_type",
+    "auth_type": "auth_type",
 }
 TAG_DIMENSIONS = ("job", "project", "persona")
 TAG_PREFIX = "tag:"

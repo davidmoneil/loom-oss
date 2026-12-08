@@ -29,7 +29,7 @@ from loom.observability.request_tags import (
     tag_like_pattern,
 )
 
-SCHEMA_VERSION = 21
+SCHEMA_VERSION = 22
 
 # Compression-cache entries live this long, matching the Postgres backend's
 # "NOW() + INTERVAL '7 days'".
@@ -490,6 +490,13 @@ class LoomStorage:
                 "first_seen REAL NOT NULL, last_seen REAL NOT NULL)"
             )
 
+        if current < 22:
+            # Credential type per request (oauth / api_key) for the metric builder.
+            try:
+                c.execute("ALTER TABLE metrics ADD COLUMN auth_type TEXT")
+            except sqlite3.OperationalError:
+                pass
+
         if current < SCHEMA_VERSION:
             c.execute(
                 "INSERT OR REPLACE INTO schema_version (version, applied_at) VALUES (?, ?)",
@@ -641,6 +648,7 @@ class LoomStorage:
         stop_reason: Optional[str] = None,
         tool_names: Optional[str] = None,
         tool_actions: Optional[str] = None,
+        auth_type: Optional[str] = None,
     ) -> None:
         with self._write_lock:
             self.conn.execute(
@@ -652,8 +660,8 @@ class LoomStorage:
                     message_count, source, tokens_saved, session_id,
                     status_code, cache_read_tokens, cache_creation_tokens, skill,
                     tier, skip_reasons, tokens_before, tokens_after, by_block_type, tags,
-                    turn_index, hop_index, tool_calls_this_turn, stop_reason, tool_names, tool_actions
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    turn_index, hop_index, tool_calls_this_turn, stop_reason, tool_names, tool_actions, auth_type
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     time.time(),
@@ -688,6 +696,7 @@ class LoomStorage:
                     stop_reason,
                     tool_names,
                     tool_actions,
+                    auth_type,
                 ),
             )
             self._schedule_flush()

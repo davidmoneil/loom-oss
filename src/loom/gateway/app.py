@@ -513,6 +513,7 @@ def _record_request(
                 stop_reason=stop_reason,
                 tool_names=",".join((reply or {}).get("tool_names") or []) or None,
                 tool_actions=",".join((reply or {}).get("tool_actions") or []) or None,
+                auth_type=auth_type,
             )
             if (reply or {}).get("tool_signatures"):
                 state.storage.record_action_signatures(reply["tool_signatures"])
