@@ -76,6 +76,8 @@ export const api = {
   metrics: (hours = 24) => getJSON(`/api/metrics?hours=${hours}`),
   timeseries: (hours = 24, bucket = "1h") =>
     getJSON(`/api/metrics/timeseries?hours=${hours}&bucket=${bucket}`),
+  metricFields: () => getJSON("/api/metrics/fields"),
+  metricQuery: (spec) => postJSON("/api/metrics/query", spec),
   models: () => getJSON("/api/models"),
   config: () => getJSON("/api/config"),
   health: () => getJSON("/health"),

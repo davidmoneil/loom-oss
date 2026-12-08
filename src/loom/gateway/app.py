@@ -513,6 +513,7 @@ def _record_request(
                 stop_reason=stop_reason,
                 tool_names=",".join((reply or {}).get("tool_names") or []) or None,
                 tool_actions=",".join((reply or {}).get("tool_actions") or []) or None,
+                auth_type=auth_type,
             )
             if (reply or {}).get("tool_signatures"):
                 state.storage.record_action_signatures(reply["tool_signatures"])
@@ -3350,6 +3351,43 @@ def create_app() -> FastAPI:
             return {"available": True, "metrics": _jsonable(gw.storage.get_routing_stats(hours))}
         except Exception:
             return {"available": False, "metrics": {}}
+
+    # ------------------------------------------------------ metric builder
+    @app.get(
+        "/api/metrics/fields",
+        response_model=dict,
+        tags=["observability"],
+        summary="Whitelisted fields for the metric builder",
+    )
+    async def api_metrics_fields():
+        from loom.observability.metric_builder import field_catalog
+
+        return field_catalog()
+
+    @app.post(
+        "/api/metrics/query",
+        response_model=dict,
+        tags=["observability"],
+        summary="Metric builder query: measure + filters + split-by + time bucket",
+    )
+    async def api_metrics_query(request: Request):
+        from loom.observability.metric_builder import MetricQueryError, validate_spec
+
+        try:
+            spec = await request.json()
+            validate_spec(spec)
+        except MetricQueryError as exc:
+            return JSONResponse({"error": str(exc)}, status_code=400)
+        except Exception:
+            return JSONResponse({"error": "body must be a JSON object"}, status_code=400)
+        gw = state()
+        if gw.storage is None:
+            return JSONResponse({"error": "storage unavailable"}, status_code=503)
+        try:
+            return _jsonable(gw.storage.query_metric_builder(spec))
+        except Exception:
+            get_logger("loom.gateway").exception("metric builder query failed")
+            return JSONResponse({"error": "query failed"}, status_code=500)
 
     # -------------------------------------------------------- metrics timeseries
     @app.get(

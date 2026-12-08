@@ -7,6 +7,7 @@ import Sessions from "./pages/Sessions.jsx";
 import Costs from "./pages/Costs.jsx";
 import Compression from "./pages/Compression.jsx";
 import Metrics from "./pages/Metrics.jsx";
+import MetricBuilder from "./pages/MetricBuilder.jsx";
 import Audit from "./pages/Audit.jsx";
 import Models from "./pages/Models.jsx";
 import Scanner from "./pages/Scanner.jsx";
@@ -27,6 +28,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Route path="/costs" element={<Costs />} />
           <Route path="/compression" element={<Compression />} />
           <Route path="/metrics" element={<Metrics />} />
+          <Route path="/builder" element={<MetricBuilder />} />
           <Route path="/models" element={<Models />} />
           <Route path="/audit" element={<Audit />} />
           <Route path="/scanner" element={<Scanner />} />
