@@ -64,7 +64,7 @@ from loom.gateway.auth import (
     is_public_path,
 )
 from loom.gateway.endpoint_limits import EndpointLimiter, LimitedBackend
-from loom.logging_setup import configure_logging, get_logger
+from loom.logging_setup import configure_logging, get_logger, validate_log_settings
 from loom.netcheck import UnsafeURLError, validate_outbound_url
 from loom.storage import LoomStorage, create_storage
 
@@ -3523,15 +3523,36 @@ def create_app() -> FastAPI:
         updates = {k: v for k, v in body.items() if k in allowed}
         if not updates:
             return JSONResponse({"error": "no valid fields"}, status_code=400)
+        srv = gw.config.server
+        merged = {
+            "log_level": srv.log_level,
+            "log_format": srv.log_format,
+            "log_destination": srv.log_destination,
+            "log_file": srv.log_file,
+            **{k: v for k, v in updates.items() if k != "display_timezone"},
+        }
+        if "display_timezone" in updates and not isinstance(updates["display_timezone"], str):
+            return JSONResponse({"error": "display_timezone must be a string"}, status_code=400)
+        error = validate_log_settings(
+            merged["log_level"], merged["log_format"], merged["log_destination"], merged["log_file"]
+        )
+        if error:
+            return JSONResponse({"error": error}, status_code=400)
+        previous = {k: getattr(srv, k) for k in updates}
         for k, v in updates.items():
-            setattr(gw.config.server, k, v)
+            setattr(srv, k, v)
         if allowed & updates.keys() - {"display_timezone"}:
-            configure_logging(
-                level=gw.config.server.log_level,
-                fmt=gw.config.server.log_format,
-                destination=gw.config.server.log_destination,
-                file_path=gw.config.server.log_file,
-            )
+            try:
+                configure_logging(
+                    level=srv.log_level,
+                    fmt=srv.log_format,
+                    destination=srv.log_destination,
+                    file_path=srv.log_file,
+                )
+            except Exception:
+                for k, v in previous.items():
+                    setattr(srv, k, v)
+                return JSONResponse({"error": "failed to apply logging config"}, status_code=400)
         return _sanitized_config(gw.config)
 
     @app.patch(
