@@ -80,6 +80,7 @@ database also gives you clean per-service backup, retention, and restore.
 |--------|----------------------------|-----------------------------------------------|
 | POST   | `/v1/chat/completions`     | OpenAI-compatible chat completions (proxied)  |
 | POST   | `/v1/messages`             | Anthropic-compatible messages (proxied)       |
+| POST   | `/v1/systemone`            | System One decision models (proxied, logged)  |
 | GET    | `/health`                  | Liveness + rollup counters                    |
 | GET    | `/api/models`              | Models available across configured providers  |
 | GET    | `/api/costs`               | Cost/usage/savings aggregates ([contract](docs/observability-api.md)) |

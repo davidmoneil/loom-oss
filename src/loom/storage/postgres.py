@@ -27,7 +27,7 @@ from loom.observability.request_tags import (
     tag_like_pattern,
 )
 
-SCHEMA_VERSION = 22
+SCHEMA_VERSION = 23
 
 
 class PostgresStorage:
@@ -407,6 +407,14 @@ class PostgresStorage:
             # Credential type per request (oauth / api_key) for the metric builder.
             conn.execute("ALTER TABLE metrics ADD COLUMN IF NOT EXISTS auth_type TEXT")
 
+        if current < 23:
+            # Revisioned System One upstreams (seeded from loom.yaml).
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS systemone_upstreams ("
+                "revision INTEGER PRIMARY KEY, upstreams_json TEXT NOT NULL, "
+                "actor TEXT NOT NULL, created_at DOUBLE PRECISION NOT NULL)"
+            )
+
         if current < SCHEMA_VERSION:
             conn.execute(
                 "INSERT INTO schema_version (version, applied_at) VALUES (%s, %s) "
@@ -505,6 +513,39 @@ class PostgresStorage:
             (json.dumps(rules), actor, now),
         ).fetchone()
         return {"revision": row[0], "rules": rules, "actor": actor, "created_at": now}
+
+    def get_systemone_upstreams(self) -> Optional[dict]:
+        """Latest upstream revision, or None when the table is empty."""
+        row = self.conn.execute(
+            "SELECT revision, upstreams_json, actor, created_at FROM systemone_upstreams "
+            "ORDER BY revision DESC LIMIT 1"
+        ).fetchone()
+        if row is None:
+            return None
+        return {"revision": row[0], "upstreams": json.loads(row[1]), "actor": row[2],
+                "created_at": row[3]}
+
+    def get_audit_facets(self) -> dict:
+        """Distinct providers and models in the request log, for filter menus."""
+        out = {}
+        for key, column in (("providers", "provider"), ("models", "model")):
+            rows = self.conn.execute(
+                f"SELECT DISTINCT {column} FROM metrics WHERE {column} IS NOT NULL "
+                f"AND {column} != '' ORDER BY {column} LIMIT 500"
+            ).fetchall()
+            out[key] = [r[0] for r in rows]
+        return out
+
+    def put_systemone_upstreams(self, upstreams: list, actor: str) -> dict:
+        """Append a new revision (previous revisions are kept as history)."""
+        now = time.time()
+        row = self.conn.execute(
+            "INSERT INTO systemone_upstreams (revision, upstreams_json, actor, created_at) "
+            "VALUES ((SELECT COALESCE(MAX(revision), 0) + 1 FROM systemone_upstreams), %s, %s, %s) "
+            "RETURNING revision",
+            (json.dumps(upstreams), actor, now),
+        ).fetchone()
+        return {"revision": row[0], "upstreams": upstreams, "actor": actor, "created_at": now}
 
     def get_action_signatures(self, limit: int = 100) -> list[dict]:
         """Unmatched (``*.other``) signatures, most frequent first."""
@@ -1181,6 +1222,7 @@ class PostgresStorage:
         search: Optional[str] = None,
         skill: Optional[str] = None,
         tag: Optional[str] = None,
+        provider: Optional[str] = None,
     ) -> dict:
         limit = max(1, min(int(limit), 500))
         offset = max(0, int(offset))
@@ -1190,6 +1232,9 @@ class PostgresStorage:
         if model:
             where.append("m.model = %s")
             params.append(model)
+        if provider:
+            where.append("m.provider = %s")
+            params.append(provider)
         if skill:
             where.append("m.skill = %s")
             params.append(skill)

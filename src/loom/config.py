@@ -274,6 +274,31 @@ class ServerConfig(BaseModel):
     oauth_passthrough: bool = False
 
 
+class SystemOneUpstream(BaseModel):
+    name: str
+    api_base: str
+    # Shell-style patterns matched against the request's ``model``.
+    models: list[str] = Field(default_factory=list)
+    # USD per million input tokens. Output is free.
+    input_price_per_1m: float = 0.0
+    timeout_seconds: float = 60.0
+
+
+class SystemOneConfig(BaseModel):
+    """Upstreams for ``POST /v1/systemone``. Loom stores no keys for them."""
+
+    upstreams: list[SystemOneUpstream] = Field(
+        default_factory=lambda: [
+            SystemOneUpstream(
+                name="typesafe",
+                api_base="https://api.typesafe.ai",
+                models=["jev-*"],
+                input_price_per_1m=0.042,
+            )
+        ]
+    )
+
+
 class LoomConfig(BaseModel):
     server: ServerConfig = Field(default_factory=ServerConfig)
     providers: list[ProviderConfig] = Field(default_factory=list)
@@ -288,6 +313,7 @@ class LoomConfig(BaseModel):
     # Cost-estimate prices (USD per 1K tokens) by model id. Adds to or
     # overrides the built-in table in loom/pricing.py. Not used for routing.
     pricing: dict[str, ModelPrice] = Field(default_factory=dict)
+    systemone: SystemOneConfig = Field(default_factory=SystemOneConfig)
 
     # ------------------------------------------------------------------ loaders
     @classmethod

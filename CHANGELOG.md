@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Features
+- **System One passthrough**: `POST /v1/systemone` forwards decision-model requests (e.g. TypeSafe Jev) unchanged, with the caller's own key, and logs model, provider, question count/types (as request tags), tokens, cost, latency and status. Upstreams are chosen by model pattern (default: `jev-*` to TypeSafe). `systemone:` in `loom.yaml` seeds them on first start; after that they are edited in Settings or with `GET/PUT /api/v1/systemone/upstreams`, kept as revisions and applied without a restart. The Audit page shows and filters by provider and model. Timeouts are 504; unreachable or empty upstream replies are 502.
 - **Local-box rate budget**: `providers[].max_requests_per_minute` adds a sliding 60 s start-rate budget next to `max_concurrency` (shared per endpoint, lowest non-null wins). Over budget, requests wait up to `queue_timeout_seconds`, then get 429 `endpoint_rate_limited` with `Retry-After`. `GET /v1/endpoint-limits` reports `max_requests_per_minute`, `requests_last_minute` and `rate_limited`. Off by default.
 - **laya shadow scoping**: `laya_shadow.sources` restricts shadowing to listed request sources (default: all).
 - **Live edit**: `GET/PATCH /api/config/providers/{provider}` (`max_concurrency`, `queue_timeout_seconds`, `max_requests_per_minute`) and `GET/PATCH /api/config/laya-shadow` (`enabled`, `sample_rate`, `sources`) apply without a restart (in-memory, like the compression PATCH). Dashboard controls not yet built.

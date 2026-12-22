@@ -37,6 +37,8 @@ STORAGE_UNAVAILABLE = "storage_unavailable"
 
 # OAuth passthrough may satisfy auth ONLY for these prefixes (inference).
 _OAUTH_ELIGIBLE_PREFIXES = ("/v1/",)
+# /v1 routes whose upstream is never Anthropic, so nothing would validate the token.
+_OAUTH_INELIGIBLE_PATHS = frozenset({"/v1/systemone"})
 
 
 def is_public_path(path: str) -> bool:
@@ -93,6 +95,7 @@ def check_request_auth(
         oauth_passthrough_enabled
         and bearer.startswith("sk-ant-oat")
         and path.startswith(_OAUTH_ELIGIBLE_PREFIXES)
+        and path not in _OAUTH_INELIGIBLE_PATHS
     ):
         return None
     if raw_key:

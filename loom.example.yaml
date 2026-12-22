@@ -123,6 +123,20 @@ compression:
   # neo4j_user: neo4j                  # or env LOOM_NEO4J_USER
   # neo4j_password: ""                 # or env LOOM_NEO4J_PASSWORD
 
+# POST /v1/systemone (System One decision models). Loom forwards the caller's
+# own Authorization header and stores no key. This is the built-in default.
+# With a database, this only seeds the first revision; edit in dashboard Settings.
+systemone:
+  upstreams:
+    - name: typesafe
+      api_base: https://api.typesafe.ai
+      models: ["jev-*"]
+      input_price_per_1m: 0.042   # USD; output is free
+      timeout_seconds: 60
+    # - name: local
+    #   api_base: http://localhost:8000
+    #   models: ["local-*"]
+
 storage:
   backend: sqlite            # sqlite (default) | postgres
   database_path: data/loom.db

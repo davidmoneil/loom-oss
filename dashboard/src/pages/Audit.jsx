@@ -17,6 +17,7 @@ export default function Audit() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [models, setModels] = useState([]);
+  const [providers, setProviders] = useState([]);
 
   // Filter inputs (search is debounced into `filters`).
   const [searchInput, setSearchInput] = useState("");
@@ -25,6 +26,7 @@ export default function Audit() {
   const [filters, setFilters] = useState({
     search: "",
     model: "",
+    provider: "",
     source: "",
     status: "",
     skill: "",
@@ -39,8 +41,11 @@ export default function Audit() {
 
   useEffect(() => {
     api
-      .models()
-      .then((d) => setModels((d?.data || []).map((m) => m.id)))
+      .auditFacets()
+      .then((d) => {
+        setModels(d?.models || []);
+        setProviders(d?.providers || []);
+      })
       .catch(() => {});
   }, []);
 
@@ -75,6 +80,7 @@ export default function Audit() {
         limit: PAGE_SIZE,
         offset,
         model: filters.model,
+        provider: filters.provider,
         source: filters.source,
         status: filters.status,
         search: filters.search,
@@ -154,6 +160,12 @@ export default function Audit() {
           className="min-w-[220px] flex-1 rounded-md border border-border bg-card px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:border-accent focus:outline-none"
         />
         <Select
+          value={filters.provider}
+          onChange={(v) => setFilter("provider", v)}
+          placeholder="All providers"
+          options={providers}
+        />
+        <Select
           value={filters.model}
           onChange={(v) => setFilter("model", v)}
           placeholder="All models"
@@ -192,6 +204,7 @@ export default function Audit() {
               <Th>Time</Th>
               <Th>Source</Th>
               <Th>Session</Th>
+              <Th>Provider</Th>
               <Th>Requested</Th>
               <Th>Routed To</Th>
               <Th>Task</Th>
@@ -209,7 +222,7 @@ export default function Audit() {
               <SkeletonRows />
             ) : entries.length === 0 ? (
               <tr>
-                <td colSpan={12} className="p-8 text-center text-gray-500">
+                <td colSpan={14} className="p-8 text-center text-gray-500">
                   No requests match the current filters
                 </td>
               </tr>
@@ -245,6 +258,7 @@ export default function Audit() {
                       "—"
                     )}
                   </Td>
+                  <Td className="text-gray-300">{e.provider || "—"}</Td>
                   <Td className="text-gray-400">{e.requested_model}</Td>
                   <Td className="font-medium text-gray-100">{e.model_used}</Td>
                   <Td>{e.task_type}</Td>
@@ -275,7 +289,7 @@ export default function Audit() {
                 </tr>,
                 expandedRows.has(e.request_id) && (
                   <tr key={`${e.request_id}-content`} className="bg-gray-900/20">
-                    <td colSpan={12} className="px-3 py-3">
+                    <td colSpan={14} className="px-3 py-3">
                       <ExpandedContent
                         content={contentCache[e.request_id]}
                         isLoading={contentLoading[e.request_id]}
