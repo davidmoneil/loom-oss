@@ -151,3 +151,46 @@ def test_oauth_token_does_not_replace_the_gateway_key():
 
     assert check_request_auth("/v1/systemone", "sk-ant-oat-x", "sk-ant-oat-x", _Gw(), True)
     assert check_request_auth("/v1/messages", "sk-ant-oat-x", "sk-ant-oat-x", _Gw(), True) is None
+
+
+def test_upstreams_api_revisions_and_audit_filters(gateway, tmp_path):
+    from loom.gateway.app import _load_systemone_upstreams
+    from loom.storage.sqlite import LoomStorage
+
+    app, gw, use, seen = gateway
+    storage = LoomStorage(str(tmp_path / "loom.db"))
+    storage.connect()
+    storage.migrate()
+    gw.storage = storage
+    saved_keys = gw._gateway_keys_exist
+    gw._gateway_keys_exist = False
+    try:
+        _load_systemone_upstreams(gw, storage)
+        client = TestClient(app)
+        assert client.get("/api/v1/systemone/upstreams").json()["revision"] == 1
+
+        bad = client.put("/api/v1/systemone/upstreams", json={"upstreams": [
+            {"name": "m", "api_base": "http://169.254.169.254", "models": ["*"]}]})
+        assert bad.status_code == 422
+
+        new = {"name": "local", "api_base": "http://127.0.0.1:9", "models": ["jev-*"]}
+        put = client.put("/api/v1/systemone/upstreams", json={"upstreams": [new]})
+        assert (put.status_code, put.json()["revision"]) == (200, 2)
+
+        use(lambda r: httpx.Response(200, content=ANSWER))
+        assert _post(app).status_code == 200
+        assert str(seen[-1].url) == "http://127.0.0.1:9/v1/systemone"
+
+        # A restart reads the saved revision, not the config default.
+        gw.config = LoomConfig()
+        _load_systemone_upstreams(gw, storage)
+        assert gw.config.systemone.upstreams[0].name == "local"
+
+        assert client.get("/api/audit/facets").json() == {
+            "providers": ["local"], "models": ["jev-1.14.0-build7"]}
+        hit = client.get("/api/audit?provider=local&model=jev-1.14.0-build7").json()
+        assert hit["total"] == 1 and hit["entries"][0]["provider"] == "local"
+        assert client.get("/api/audit?provider=typesafe").json()["total"] == 0
+    finally:
+        gw._gateway_keys_exist = saved_keys
+        storage.close()

@@ -13,6 +13,7 @@ from fnmatch import fnmatchcase
 from typing import Any, Optional
 
 from loom.config import SystemOneConfig, SystemOneUpstream
+from loom.netcheck import UnsafeURLError, validate_outbound_url
 
 PATH = "/v1/systemone"
 
@@ -64,3 +65,28 @@ def input_cost(upstream: SystemOneUpstream, tokens_in: int, override: Any = None
     if override is not None:
         return tokens_in * override.input / 1_000
     return tokens_in * upstream.input_price_per_1m / 1_000_000
+
+
+def validate_upstreams(items: Any) -> tuple[list[dict], list[str]]:
+    """Check an upstream list sent to the API. Returns (clean list, errors)."""
+    if not isinstance(items, list) or not items:
+        return [], ["upstreams must be a non-empty list"]
+    clean: list[dict] = []
+    errors: list[str] = []
+    for i, item in enumerate(items):
+        try:
+            up = SystemOneUpstream.model_validate(item)
+        except ValueError:
+            errors.append(f"upstream {i}: needs name, api_base, models and numeric price/timeout")
+            continue
+        if not up.name.strip() or not any(m.strip() for m in up.models):
+            errors.append(f"upstream {i}: name and at least one model pattern are required")
+        if not (up.input_price_per_1m >= 0 and up.timeout_seconds > 0):
+            errors.append(f"upstream {i}: price must be >= 0 and timeout > 0")
+        try:
+            # LAN upstreams are a supported case; link-local stays blocked.
+            validate_outbound_url(up.api_base, allow_private=True)
+        except UnsafeURLError as exc:
+            errors.append(f"upstream {i}: api_base rejected: {exc}")
+        clean.append(up.model_dump())
+    return clean, errors

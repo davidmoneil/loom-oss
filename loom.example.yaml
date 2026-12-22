@@ -125,6 +125,7 @@ compression:
 
 # POST /v1/systemone (System One decision models). Loom forwards the caller's
 # own Authorization header and stores no key. This is the built-in default.
+# With a database, this only seeds the first revision; edit in dashboard Settings.
 systemone:
   upstreams:
     - name: typesafe

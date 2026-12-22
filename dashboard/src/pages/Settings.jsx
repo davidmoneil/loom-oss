@@ -314,6 +314,13 @@ export default function Settings() {
         flashSuccess={flashSuccess}
       />
 
+      <SystemOneSettings
+        saving={saving}
+        setSaving={setSaving}
+        setError={setError}
+        flashSuccess={flashSuccess}
+      />
+
       {/* Compression */}
       <CompressionSettings
         config={config}
@@ -1225,5 +1232,103 @@ function SourceCard({ name, policy, saving, onUpdate, onRemove }) {
         </div>
       )}
     </div>
+  );
+}
+
+const SYSTEMONE_FIELDS = [
+  ["name", "Name"],
+  ["api_base", "Base URL"],
+  ["models", "Model patterns (comma separated)"],
+  ["input_price_per_1m", "USD per 1M input tokens"],
+  ["timeout_seconds", "Timeout (s)"],
+];
+
+function SystemOneSettings({ saving, setSaving, setError, flashSuccess }) {
+  const [rows, setRows] = useState(null);
+  const [revision, setRevision] = useState(null);
+
+  function apply(data) {
+    setRows(data.upstreams.map((u) => ({ ...u, models: u.models.join(", ") })));
+    setRevision(data.revision);
+  }
+
+  useEffect(() => {
+    api.systemoneUpstreams().then(apply).catch(() => setRows(null));
+  }, []);
+
+  if (!rows) return null;
+
+  const edit = (i, key, value) =>
+    setRows((r) => r.map((row, j) => (j === i ? { ...row, [key]: value } : row)));
+
+  async function save() {
+    setSaving(true);
+    try {
+      const data = await api.updateSystemoneUpstreams(
+        rows.map((u) => ({
+          ...u,
+          models: u.models.split(",").map((m) => m.trim()).filter(Boolean),
+          input_price_per_1m: Number(u.input_price_per_1m),
+          timeout_seconds: Number(u.timeout_seconds),
+        }))
+      );
+      apply(data);
+      setError(null);
+      flashSuccess("System One upstreams saved");
+    } catch (e) {
+      setError(e.message || "Failed to save System One upstreams");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <section className="mb-6 rounded-lg border border-border bg-card p-4">
+      <h2 className="mb-2 text-sm font-semibold uppercase text-gray-400">System One Upstreams</h2>
+      <p className="mb-3 text-xs text-gray-500">
+        Where POST /v1/systemone is forwarded, chosen by the request's model. First match wins.
+        Loom stores no provider keys. Revision {revision}.
+      </p>
+      {rows.map((u, i) => (
+        <div key={i} className="mb-3 flex flex-wrap items-end gap-2">
+          {SYSTEMONE_FIELDS.map(([key, label]) => (
+            <label key={key} className="flex min-w-[160px] flex-1 flex-col gap-1 text-xs text-gray-400">
+              {label}
+              <input
+                value={u[key]}
+                onChange={(e) => edit(i, key, e.target.value)}
+                className="rounded-md border border-border bg-base px-2 py-1.5 text-sm text-gray-200 focus:border-accent focus:outline-none"
+              />
+            </label>
+          ))}
+          <button
+            onClick={() => setRows((r) => r.filter((_, j) => j !== i))}
+            className="px-2 py-1.5 text-xs text-gray-400 hover:text-red-400"
+          >
+            Remove
+          </button>
+        </div>
+      ))}
+      <div className="flex gap-3">
+        <button
+          onClick={() =>
+            setRows((r) => [
+              ...r,
+              { name: "", api_base: "", models: "", input_price_per_1m: 0, timeout_seconds: 60 },
+            ])
+          }
+          className="rounded-md border border-border px-3 py-1.5 text-sm text-gray-300"
+        >
+          Add upstream
+        </button>
+        <button
+          onClick={save}
+          disabled={saving}
+          className="rounded-md bg-accent px-3 py-1.5 text-sm text-white disabled:opacity-50"
+        >
+          Save
+        </button>
+      </div>
+    </section>
   );
 }

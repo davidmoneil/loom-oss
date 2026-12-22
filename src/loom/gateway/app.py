@@ -45,7 +45,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from loom import __version__
 from loom import pricing
-from loom.config import LoomConfig, ModelConfig, SourcePolicy
+from loom.config import LoomConfig, ModelConfig, SourcePolicy, SystemOneConfig
 from loom.observability.request_tags import (
     HeaderObserver,
     RequestTagsMiddleware,
@@ -1789,6 +1789,7 @@ def _attach_storage(state: "GatewayState", factory=None) -> bool:
     state.storage_error = None
     state._gateway_keys_exist = None
     _load_classification_rules(storage)
+    _load_systemone_upstreams(state, storage)
     _log_storage_ready(state)
     return True
 
@@ -1804,6 +1805,19 @@ def _load_classification_rules(storage) -> None:
         tool_actions.set_active_rules(latest["rules"])
     except Exception as exc:  # classification must never block startup
         get_logger("loom.gateway").warning("classification rules not loaded: %s", type(exc).__name__)
+
+
+def _load_systemone_upstreams(state: "GatewayState", storage) -> None:
+    """Seed the DB upstreams from config on first run, then use the latest revision."""
+    try:
+        latest = storage.get_systemone_upstreams()
+        if latest is None:
+            latest = storage.put_systemone_upstreams(
+                [u.model_dump() for u in state.config.systemone.upstreams], "seed"
+            )
+        state.config.systemone = SystemOneConfig(upstreams=latest["upstreams"])
+    except Exception as exc:  # must never block startup
+        get_logger("loom.gateway").warning("System One upstreams not loaded: %s", type(exc).__name__)
 
 
 def mark_storage_failed(state: "GatewayState", exc: BaseException, factory=None) -> None:
@@ -3542,6 +3556,7 @@ def create_app() -> FastAPI:
         search: Optional[str] = None,
         skill: Optional[str] = None,
         tag: Optional[str] = None,
+        provider: Optional[str] = None,
     ):
         gw = state()
         if gw.storage is None:
@@ -3557,6 +3572,7 @@ def create_app() -> FastAPI:
                     search=search,
                     skill=skill,
                     tag=tag,
+                    provider=provider,
                 )
             )
             # Contract aliases (docs/observability-api.md) alongside the
@@ -3567,6 +3583,14 @@ def create_app() -> FastAPI:
             return page
         except Exception:
             return {"total": 0, "offset": offset, "limit": limit, "entries": []}
+
+    @app.get("/api/audit/facets", tags=["observability"], response_model=dict,
+             summary="Providers and models present in the request log")
+    async def api_audit_facets():
+        gw = state()
+        if gw.storage is None:
+            return JSONResponse({"error": "storage unavailable"}, status_code=503)
+        return JSONResponse(gw.storage.get_audit_facets())
 
     @app.get(
         "/api/audit/{request_id}/content",
@@ -4048,6 +4072,37 @@ def create_app() -> FastAPI:
             gw._gateway_keys_exist = None
             return JSONResponse({"ok": True})
         return JSONResponse({"error": "key not found"}, status_code=404)
+
+    # ------------------------------------------------------- System One upstreams
+    @app.get("/api/v1/systemone/upstreams", tags=["config"],
+             summary="Current System One upstreams and revision")
+    async def api_get_systemone_upstreams():
+        gw = state()
+        if gw.storage is None:
+            return JSONResponse({"error": "storage unavailable"}, status_code=503)
+        latest = gw.storage.get_systemone_upstreams()
+        if latest is None:
+            return JSONResponse({"error": "no upstreams seeded"}, status_code=404)
+        return JSONResponse(latest)
+
+    @app.put("/api/v1/systemone/upstreams", tags=["config"],
+             summary="Replace the System One upstreams (new revision, applied live)")
+    async def api_put_systemone_upstreams(request: Request):
+        gw = state()
+        if gw.storage is None:
+            return JSONResponse({"error": "storage unavailable"}, status_code=503)
+        try:
+            body = await request.json()
+        except Exception:
+            return JSONResponse({"error": "invalid JSON"}, status_code=400)
+        items = body.get("upstreams") if isinstance(body, dict) else None
+        upstreams, errors = systemone.validate_upstreams(items)
+        if errors:
+            return JSONResponse({"error": "invalid upstreams", "details": errors}, status_code=422)
+        actor = str(body.get("actor") or "api")[:64]
+        saved = gw.storage.put_systemone_upstreams(upstreams, actor)
+        gw.config.systemone = SystemOneConfig(upstreams=upstreams)
+        return JSONResponse(saved)
 
     # -------------------------------------------------------- classification rules
     @app.get(
