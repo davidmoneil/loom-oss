@@ -57,13 +57,15 @@ def flat_routes(app) -> list:
     """app.routes in match order, with included routers expanded in place.
 
     FastAPI >= 0.13x wraps each include_router() in one _IncludedRouter entry;
-    its effective_candidates are the real routes (with prefix applied).
+    its effective_route_contexts() are the real routes (prefix applied, nested
+    routers flattened). effective_candidates() is not enough: newer releases
+    return stubs there that cannot be matched.
     """
     out = []
     for r in app.routes:
-        cands = getattr(r, "effective_candidates", None)
-        if cands is not None and not isinstance(r, (APIRoute, Mount)):
-            out.extend(cands() if callable(cands) else cands)
+        contexts = getattr(r, "effective_route_contexts", None)
+        if contexts is not None and not isinstance(r, (APIRoute, Mount)):
+            out.extend(contexts())
         else:
             out.append(r)
     return out
