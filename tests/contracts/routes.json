@@ -1,0 +1,1529 @@
+{
+  "get_smoke": {
+    "/": {
+      "content_type": "text/html",
+      "keys": null,
+      "status": 200
+    },
+    "/api/audit": {
+      "content_type": "application/json",
+      "keys": [
+        "entries",
+        "limit",
+        "offset",
+        "total"
+      ],
+      "status": 200
+    },
+    "/api/config": {
+      "content_type": "application/json",
+      "keys": [
+        "compression",
+        "providers",
+        "routing",
+        "server",
+        "sources"
+      ],
+      "status": 200
+    },
+    "/api/config/gateway-keys": {
+      "content_type": "application/json",
+      "keys": [
+        "error"
+      ],
+      "status": 503
+    },
+    "/api/config/laya-shadow": {
+      "content_type": "application/json",
+      "keys": [
+        "enabled",
+        "running",
+        "sample_rate",
+        "sources"
+      ],
+      "status": 200
+    },
+    "/api/costs": {
+      "content_type": "application/json",
+      "keys": [
+        "by_day",
+        "by_hour",
+        "by_model",
+        "by_source",
+        "by_tier",
+        "totals",
+        "window_days"
+      ],
+      "status": 200
+    },
+    "/api/governor": {
+      "content_type": "application/json",
+      "keys": [
+        "error"
+      ],
+      "status": 503
+    },
+    "/api/governor/status": {
+      "content_type": "application/json",
+      "keys": [
+        "error"
+      ],
+      "status": 503
+    },
+    "/api/metrics": {
+      "content_type": "application/json",
+      "keys": [
+        "available",
+        "metrics"
+      ],
+      "status": 200
+    },
+    "/api/metrics/compression": {
+      "content_type": "application/json",
+      "keys": [
+        "available",
+        "by_block_type",
+        "by_day",
+        "by_model",
+        "by_source",
+        "by_tier",
+        "calls_per_prompt",
+        "ratio_histogram",
+        "skip_reasons",
+        "totals",
+        "window_days",
+        "window_hours"
+      ],
+      "status": 200
+    },
+    "/api/metrics/fields": {
+      "content_type": "application/json",
+      "keys": [
+        "aggregations",
+        "dimensions",
+        "limits",
+        "measures"
+      ],
+      "status": 200
+    },
+    "/api/metrics/timeseries": {
+      "content_type": "application/json",
+      "keys": [
+        "buckets",
+        "by_model",
+        "by_source",
+        "by_tag",
+        "by_task_type",
+        "interval_minutes",
+        "window_hours"
+      ],
+      "status": 200
+    },
+    "/api/models": {
+      "content_type": "application/json",
+      "keys": [
+        "data",
+        "models",
+        "object"
+      ],
+      "status": 200
+    },
+    "/api/rate-limits": {
+      "content_type": "application/json",
+      "keys": [
+        "error"
+      ],
+      "status": 503
+    },
+    "/api/request-tags": {
+      "content_type": "application/json",
+      "keys": [
+        "configured",
+        "enabled",
+        "max_tags",
+        "max_value_length",
+        "seen_headers",
+        "window_hours"
+      ],
+      "status": 200
+    },
+    "/api/routing": {
+      "content_type": "application/json",
+      "keys": [
+        "available",
+        "by_reason",
+        "entries",
+        "hours",
+        "overrides",
+        "total"
+      ],
+      "status": 200
+    },
+    "/api/routing/table": {
+      "content_type": "application/json",
+      "keys": [
+        "available",
+        "entries",
+        "generated_at",
+        "generated_from",
+        "version"
+      ],
+      "status": 200
+    },
+    "/api/scanner/rules": {
+      "content_type": "application/json",
+      "keys": [
+        "enabled",
+        "rules",
+        "skip_config"
+      ],
+      "status": 200
+    },
+    "/api/scanner/stats": {
+      "content_type": "application/json",
+      "keys": [
+        "by_rule",
+        "enabled",
+        "total_detections",
+        "total_scans"
+      ],
+      "status": 200
+    },
+    "/api/sessions": {
+      "content_type": "application/json",
+      "keys": [
+        "entries",
+        "hours",
+        "sessions",
+        "supported",
+        "total_turns"
+      ],
+      "status": 200
+    },
+    "/api/tags": {
+      "content_type": "application/json",
+      "keys": [
+        "models"
+      ],
+      "status": 200
+    },
+    "/api/v1/classification/rules": {
+      "content_type": "application/json",
+      "keys": [
+        "error"
+      ],
+      "status": 503
+    },
+    "/api/v1/classification/shadow": {
+      "content_type": "application/json",
+      "keys": [
+        "error"
+      ],
+      "status": 503
+    },
+    "/api/v1/classification/signatures": {
+      "content_type": "application/json",
+      "keys": [
+        "error"
+      ],
+      "status": 503
+    },
+    "/health": {
+      "content_type": "application/json",
+      "keys": [
+        "auth_enabled",
+        "checks",
+        "compression",
+        "detection_enabled",
+        "errors",
+        "laya_shadow_enabled",
+        "providers",
+        "requests",
+        "routing_table_loaded",
+        "scanner_enabled",
+        "sessions",
+        "status",
+        "storage",
+        "uptime_seconds",
+        "version"
+      ],
+      "status": 200
+    },
+    "/v1/endpoint-limits": {
+      "content_type": "application/json",
+      "keys": [
+        "endpoints"
+      ],
+      "status": 200
+    },
+    "/v1/models": {
+      "content_type": "application/json",
+      "keys": [
+        "data",
+        "first_id",
+        "has_more",
+        "last_id"
+      ],
+      "status": 200
+    }
+  },
+  "inventory": [
+    {
+      "in_schema": false,
+      "method": "GET",
+      "name": "dashboard_root",
+      "path": "/"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_audit",
+      "path": "/api/audit"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_audit_content",
+      "path": "/api/audit/{request_id}/content"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "ollama_chat",
+      "path": "/api/chat"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_config",
+      "path": "/api/config"
+    },
+    {
+      "in_schema": true,
+      "method": "PATCH",
+      "name": "update_compression_config",
+      "path": "/api/config/compression"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_list_gateway_keys",
+      "path": "/api/config/gateway-keys"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "api_create_gateway_key",
+      "path": "/api/config/gateway-keys"
+    },
+    {
+      "in_schema": true,
+      "method": "DELETE",
+      "name": "api_delete_gateway_key",
+      "path": "/api/config/gateway-keys/{key_id}"
+    },
+    {
+      "in_schema": true,
+      "method": "PATCH",
+      "name": "api_toggle_gateway_key",
+      "path": "/api/config/gateway-keys/{key_id}"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_get_laya_shadow",
+      "path": "/api/config/laya-shadow"
+    },
+    {
+      "in_schema": true,
+      "method": "PATCH",
+      "name": "api_update_laya_shadow",
+      "path": "/api/config/laya-shadow"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_get_provider_limits",
+      "path": "/api/config/providers/{provider}"
+    },
+    {
+      "in_schema": true,
+      "method": "PATCH",
+      "name": "api_update_provider_limits",
+      "path": "/api/config/providers/{provider}"
+    },
+    {
+      "in_schema": true,
+      "method": "DELETE",
+      "name": "api_delete_model",
+      "path": "/api/config/providers/{provider}/models/{model_id}"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "api_create_model",
+      "path": "/api/config/providers/{provider}/models/{model_id}"
+    },
+    {
+      "in_schema": true,
+      "method": "PUT",
+      "name": "api_update_model",
+      "path": "/api/config/providers/{provider}/models/{model_id}"
+    },
+    {
+      "in_schema": true,
+      "method": "PATCH",
+      "name": "api_update_server_config",
+      "path": "/api/config/server"
+    },
+    {
+      "in_schema": true,
+      "method": "DELETE",
+      "name": "api_delete_source_policy",
+      "path": "/api/config/sources/{source_name}"
+    },
+    {
+      "in_schema": true,
+      "method": "PATCH",
+      "name": "api_update_source_policy",
+      "path": "/api/config/sources/{source_name}"
+    },
+    {
+      "in_schema": true,
+      "method": "PUT",
+      "name": "api_create_source_policy",
+      "path": "/api/config/sources/{source_name}"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_costs",
+      "path": "/api/costs"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "ollama_generate",
+      "path": "/api/generate"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_governor_get",
+      "path": "/api/governor"
+    },
+    {
+      "in_schema": true,
+      "method": "PATCH",
+      "name": "api_governor_update",
+      "path": "/api/governor"
+    },
+    {
+      "in_schema": true,
+      "method": "DELETE",
+      "name": "api_governor_delete_override",
+      "path": "/api/governor/class-overrides/{job}"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_governor_status",
+      "path": "/api/governor/status"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_metrics",
+      "path": "/api/metrics"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_compression_metrics",
+      "path": "/api/metrics/compression"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_metrics_fields",
+      "path": "/api/metrics/fields"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "api_metrics_query",
+      "path": "/api/metrics/query"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_metrics_timeseries",
+      "path": "/api/metrics/timeseries"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_models",
+      "path": "/api/models"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_rate_limits",
+      "path": "/api/rate-limits"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_request_tags",
+      "path": "/api/request-tags"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_routing",
+      "path": "/api/routing"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_routing_table",
+      "path": "/api/routing/table"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_scanner_rules",
+      "path": "/api/scanner/rules"
+    },
+    {
+      "in_schema": true,
+      "method": "PUT",
+      "name": "api_scanner_update_rule",
+      "path": "/api/scanner/rules/{name}"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_scanner_stats",
+      "path": "/api/scanner/stats"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_sessions",
+      "path": "/api/sessions"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_session_stats",
+      "path": "/api/sessions/{session_id}/stats"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "ollama_show",
+      "path": "/api/show"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "ollama_tags",
+      "path": "/api/tags"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "api_classification_promotion_check",
+      "path": "/api/v1/classification/promotion-check"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_get_classification_rules",
+      "path": "/api/v1/classification/rules"
+    },
+    {
+      "in_schema": true,
+      "method": "PUT",
+      "name": "api_put_classification_rules",
+      "path": "/api/v1/classification/rules"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_classification_shadow",
+      "path": "/api/v1/classification/shadow"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "api_classification_signatures",
+      "path": "/api/v1/classification/signatures"
+    },
+    {
+      "in_schema": false,
+      "method": "MOUNT",
+      "name": "dashboard-assets",
+      "path": "/assets"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "health",
+      "path": "/health"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "chat_completions",
+      "path": "/v1/chat/completions"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "compress",
+      "path": "/v1/compress"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "detect",
+      "path": "/v1/detect"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "endpoint_limits_endpoint",
+      "path": "/v1/endpoint-limits"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "messages_endpoint",
+      "path": "/v1/messages"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "count_tokens_endpoint",
+      "path": "/v1/messages/count_tokens"
+    },
+    {
+      "in_schema": true,
+      "method": "GET",
+      "name": "models_endpoint",
+      "path": "/v1/models"
+    },
+    {
+      "in_schema": true,
+      "method": "POST",
+      "name": "route_only",
+      "path": "/v1/route"
+    }
+  ],
+  "openapi": {
+    "DELETE /api/config/gateway-keys/{key_id}": {
+      "operationId": "api_delete_gateway_key_api_config_gateway_keys__key_id__delete",
+      "parameters": [
+        [
+          "path",
+          "key_id",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "config"
+      ]
+    },
+    "DELETE /api/config/providers/{provider}/models/{model_id}": {
+      "operationId": "api_delete_model_api_config_providers__provider__models__model_id__delete",
+      "parameters": [
+        [
+          "path",
+          "model_id",
+          true
+        ],
+        [
+          "path",
+          "provider",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "DELETE /api/config/sources/{source_name}": {
+      "operationId": "api_delete_source_policy_api_config_sources__source_name__delete",
+      "parameters": [
+        [
+          "path",
+          "source_name",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "DELETE /api/governor/class-overrides/{job}": {
+      "operationId": "api_governor_delete_override_api_governor_class_overrides__job__delete",
+      "parameters": [
+        [
+          "path",
+          "job",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/audit": {
+      "operationId": "api_audit_api_audit_get",
+      "parameters": [
+        [
+          "query",
+          "limit",
+          false
+        ],
+        [
+          "query",
+          "model",
+          false
+        ],
+        [
+          "query",
+          "offset",
+          false
+        ],
+        [
+          "query",
+          "search",
+          false
+        ],
+        [
+          "query",
+          "skill",
+          false
+        ],
+        [
+          "query",
+          "source",
+          false
+        ],
+        [
+          "query",
+          "status",
+          false
+        ],
+        [
+          "query",
+          "tag",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/audit/{request_id}/content": {
+      "operationId": "api_audit_content_api_audit__request_id__content_get",
+      "parameters": [
+        [
+          "path",
+          "request_id",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/config": {
+      "operationId": "api_config_api_config_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/config/gateway-keys": {
+      "operationId": "api_list_gateway_keys_api_config_gateway_keys_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "config"
+      ]
+    },
+    "GET /api/config/laya-shadow": {
+      "operationId": "api_get_laya_shadow_api_config_laya_shadow_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/config/providers/{provider}": {
+      "operationId": "api_get_provider_limits_api_config_providers__provider__get",
+      "parameters": [
+        [
+          "path",
+          "provider",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/costs": {
+      "operationId": "api_costs_api_costs_get",
+      "parameters": [
+        [
+          "query",
+          "days",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/governor": {
+      "operationId": "api_governor_get_api_governor_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/governor/status": {
+      "operationId": "api_governor_status_api_governor_status_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/metrics": {
+      "operationId": "api_metrics_api_metrics_get",
+      "parameters": [
+        [
+          "query",
+          "hours",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/metrics/compression": {
+      "operationId": "api_compression_metrics_api_metrics_compression_get",
+      "parameters": [
+        [
+          "query",
+          "days",
+          false
+        ],
+        [
+          "query",
+          "hours",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/metrics/fields": {
+      "operationId": "api_metrics_fields_api_metrics_fields_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/metrics/timeseries": {
+      "operationId": "api_metrics_timeseries_api_metrics_timeseries_get",
+      "parameters": [
+        [
+          "query",
+          "bucket",
+          false
+        ],
+        [
+          "query",
+          "hours",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/models": {
+      "operationId": "api_models_api_models_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/rate-limits": {
+      "operationId": "api_rate_limits_api_rate_limits_get",
+      "parameters": [
+        [
+          "query",
+          "hours",
+          false
+        ],
+        [
+          "query",
+          "provider",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/request-tags": {
+      "operationId": "api_request_tags_api_request_tags_get",
+      "parameters": [
+        [
+          "query",
+          "hours",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/routing": {
+      "operationId": "api_routing_api_routing_get",
+      "parameters": [
+        [
+          "query",
+          "hours",
+          false
+        ],
+        [
+          "query",
+          "limit",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/routing/table": {
+      "operationId": "api_routing_table_api_routing_table_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/scanner/rules": {
+      "operationId": "api_scanner_rules_api_scanner_rules_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/scanner/stats": {
+      "operationId": "api_scanner_stats_api_scanner_stats_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/sessions": {
+      "operationId": "api_sessions_api_sessions_get",
+      "parameters": [
+        [
+          "query",
+          "hours",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/sessions/{session_id}/stats": {
+      "operationId": "api_session_stats_api_sessions__session_id__stats_get",
+      "parameters": [
+        [
+          "path",
+          "session_id",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /api/tags": {
+      "operationId": "ollama_tags_api_tags_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "GET /api/v1/classification/rules": {
+      "operationId": "api_get_classification_rules_api_v1_classification_rules_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "config"
+      ]
+    },
+    "GET /api/v1/classification/shadow": {
+      "operationId": "api_classification_shadow_api_v1_classification_shadow_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "config"
+      ]
+    },
+    "GET /api/v1/classification/signatures": {
+      "operationId": "api_classification_signatures_api_v1_classification_signatures_get",
+      "parameters": [
+        [
+          "query",
+          "limit",
+          false
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "config"
+      ]
+    },
+    "GET /health": {
+      "operationId": "health_health_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "GET /v1/endpoint-limits": {
+      "operationId": "endpoint_limits_endpoint_v1_endpoint_limits_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "GET /v1/models": {
+      "operationId": "models_endpoint_v1_models_get",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "PATCH /api/config/compression": {
+      "operationId": "update_compression_config_api_config_compression_patch",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "PATCH /api/config/gateway-keys/{key_id}": {
+      "operationId": "api_toggle_gateway_key_api_config_gateway_keys__key_id__patch",
+      "parameters": [
+        [
+          "path",
+          "key_id",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "config"
+      ]
+    },
+    "PATCH /api/config/laya-shadow": {
+      "operationId": "api_update_laya_shadow_api_config_laya_shadow_patch",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "PATCH /api/config/providers/{provider}": {
+      "operationId": "api_update_provider_limits_api_config_providers__provider__patch",
+      "parameters": [
+        [
+          "path",
+          "provider",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "PATCH /api/config/server": {
+      "operationId": "api_update_server_config_api_config_server_patch",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "PATCH /api/config/sources/{source_name}": {
+      "operationId": "api_update_source_policy_api_config_sources__source_name__patch",
+      "parameters": [
+        [
+          "path",
+          "source_name",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "PATCH /api/governor": {
+      "operationId": "api_governor_update_api_governor_patch",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "POST /api/chat": {
+      "operationId": "ollama_chat_api_chat_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "POST /api/config/gateway-keys": {
+      "operationId": "api_create_gateway_key_api_config_gateway_keys_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "config"
+      ]
+    },
+    "POST /api/config/providers/{provider}/models/{model_id}": {
+      "operationId": "api_create_model_api_config_providers__provider__models__model_id__post",
+      "parameters": [
+        [
+          "path",
+          "model_id",
+          true
+        ],
+        [
+          "path",
+          "provider",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "POST /api/generate": {
+      "operationId": "ollama_generate_api_generate_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "POST /api/metrics/query": {
+      "operationId": "api_metrics_query_api_metrics_query_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "POST /api/show": {
+      "operationId": "ollama_show_api_show_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "POST /api/v1/classification/promotion-check": {
+      "operationId": "api_classification_promotion_check_api_v1_classification_promotion_check_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "config"
+      ]
+    },
+    "POST /v1/chat/completions": {
+      "operationId": "chat_completions_v1_chat_completions_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "POST /v1/compress": {
+      "operationId": "compress_v1_compress_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "POST /v1/detect": {
+      "operationId": "detect_v1_detect_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "POST /v1/messages": {
+      "operationId": "messages_endpoint_v1_messages_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "POST /v1/messages/count_tokens": {
+      "operationId": "count_tokens_endpoint_v1_messages_count_tokens_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "POST /v1/route": {
+      "operationId": "route_only_v1_route_post",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": []
+    },
+    "PUT /api/config/providers/{provider}/models/{model_id}": {
+      "operationId": "api_update_model_api_config_providers__provider__models__model_id__put",
+      "parameters": [
+        [
+          "path",
+          "model_id",
+          true
+        ],
+        [
+          "path",
+          "provider",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "PUT /api/config/sources/{source_name}": {
+      "operationId": "api_create_source_policy_api_config_sources__source_name__put",
+      "parameters": [
+        [
+          "path",
+          "source_name",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "PUT /api/scanner/rules/{name}": {
+      "operationId": "api_scanner_update_rule_api_scanner_rules__name__put",
+      "parameters": [
+        [
+          "path",
+          "name",
+          true
+        ]
+      ],
+      "requestBody": null,
+      "responses": [
+        "200",
+        "422"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    "PUT /api/v1/classification/rules": {
+      "operationId": "api_put_classification_rules_api_v1_classification_rules_put",
+      "parameters": [],
+      "requestBody": null,
+      "responses": [
+        "200"
+      ],
+      "tags": [
+        "config"
+      ]
+    }
+  },
+  "resolution": {
+    "DELETE /api/config/gateway-keys/sample-key_id": "api_delete_gateway_key",
+    "DELETE /api/config/providers/sample-provider/models/sample-model_id": "api_delete_model",
+    "DELETE /api/config/sources/sample-source_name": "api_delete_source_policy",
+    "DELETE /api/governor/class-overrides/sample-job": "api_governor_delete_override",
+    "GET /": "dashboard_root",
+    "GET /api/audit": "api_audit",
+    "GET /api/audit/sample-request_id/content": "api_audit_content",
+    "GET /api/config": "api_config",
+    "GET /api/config/gateway-keys": "api_list_gateway_keys",
+    "GET /api/config/laya-shadow": "api_get_laya_shadow",
+    "GET /api/config/providers/sample-provider": "api_get_provider_limits",
+    "GET /api/costs": "api_costs",
+    "GET /api/governor": "api_governor_get",
+    "GET /api/governor/status": "api_governor_status",
+    "GET /api/metrics": "api_metrics",
+    "GET /api/metrics/compression": "api_compression_metrics",
+    "GET /api/metrics/fields": "api_metrics_fields",
+    "GET /api/metrics/timeseries": "api_metrics_timeseries",
+    "GET /api/models": "api_models",
+    "GET /api/rate-limits": "api_rate_limits",
+    "GET /api/request-tags": "api_request_tags",
+    "GET /api/routing": "api_routing",
+    "GET /api/routing/table": "api_routing_table",
+    "GET /api/scanner/rules": "api_scanner_rules",
+    "GET /api/scanner/stats": "api_scanner_stats",
+    "GET /api/sessions": "api_sessions",
+    "GET /api/sessions/sample-session_id/stats": "api_session_stats",
+    "GET /api/tags": "ollama_tags",
+    "GET /api/v1/classification/rules": "api_get_classification_rules",
+    "GET /api/v1/classification/shadow": "api_classification_shadow",
+    "GET /api/v1/classification/signatures": "api_classification_signatures",
+    "GET /health": "health",
+    "GET /v1/endpoint-limits": "endpoint_limits_endpoint",
+    "GET /v1/models": "models_endpoint",
+    "PATCH /api/config/compression": "update_compression_config",
+    "PATCH /api/config/gateway-keys/sample-key_id": "api_toggle_gateway_key",
+    "PATCH /api/config/laya-shadow": "api_update_laya_shadow",
+    "PATCH /api/config/providers/sample-provider": "api_update_provider_limits",
+    "PATCH /api/config/server": "api_update_server_config",
+    "PATCH /api/config/sources/sample-source_name": "api_update_source_policy",
+    "PATCH /api/governor": "api_governor_update",
+    "POST /api/chat": "ollama_chat",
+    "POST /api/config/gateway-keys": "api_create_gateway_key",
+    "POST /api/config/providers/sample-provider/models/sample-model_id": "api_create_model",
+    "POST /api/generate": "ollama_generate",
+    "POST /api/metrics/query": "api_metrics_query",
+    "POST /api/show": "ollama_show",
+    "POST /api/v1/classification/promotion-check": "api_classification_promotion_check",
+    "POST /v1/chat/completions": "chat_completions",
+    "POST /v1/compress": "compress",
+    "POST /v1/detect": "detect",
+    "POST /v1/messages": "messages_endpoint",
+    "POST /v1/messages/count_tokens": "count_tokens_endpoint",
+    "POST /v1/route": "route_only",
+    "PUT /api/config/providers/sample-provider/models/sample-model_id": "api_update_model",
+    "PUT /api/config/sources/sample-source_name": "api_create_source_policy",
+    "PUT /api/scanner/rules/sample-name": "api_scanner_update_rule",
+    "PUT /api/v1/classification/rules": "api_put_classification_rules"
+  }
+}
